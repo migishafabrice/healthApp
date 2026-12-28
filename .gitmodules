@@ -3,4 +3,4 @@
 	url = https://github.com/migishafabrice/health-backend.git
 [submodule "health-mob-app"]
 	path = health-mob-app
-	url = https://github.com/migishafabrice/diabetic_hypertension_ai.git
+	url = https://github.com/migishafabrice/diabetic_hypertension_ai_mob.git
