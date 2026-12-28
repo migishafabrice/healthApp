@@ -1,0 +1,62 @@
+{
+  "test_records": 240,
+  "accuracy": 93.33,
+  "precision": 93.88,
+  "recall": 93.4,
+  "f1_score": 93.47,
+  "auc_score": 0.9885,
+  "cv_f1_macro_mean": 0.919,
+  "cv_f1_macro_std": 0.0087,
+  "confusion_matrix": {
+    "High": {
+      "High": 69,
+      "Low": 0,
+      "Moderate": 1
+    },
+    "Low": {
+      "High": 0,
+      "Low": 78,
+      "Moderate": 2
+    },
+    "Moderate": {
+      "High": 5,
+      "Low": 8,
+      "Moderate": 77
+    }
+  },
+  "feature_importances": [
+    {
+      "Feature": "fasting_blood_glucose",
+      "Importance": 0.2481
+    },
+    {
+      "Feature": "hba1c",
+      "Importance": 0.2436
+    },
+    {
+      "Feature": "reported_symptoms",
+      "Importance": 0.1439
+    },
+    {
+      "Feature": "medication_adherence",
+      "Importance": 0.1081
+    },
+    {
+      "Feature": "blood_pressure",
+      "Importance": 0.0873
+    },
+    {
+      "Feature": "dietary_behaviour",
+      "Importance": 0.063
+    },
+    {
+      "Feature": "physical_activity",
+      "Importance": 0.0624
+    },
+    {
+      "Feature": "bmi",
+      "Importance": 0.0437
+    }
+  ],
+  "note": "Evaluated on held-out split of clinically modeled synthetic cohort (advisory only)."
+}

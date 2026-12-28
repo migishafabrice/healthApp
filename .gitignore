@@ -1,0 +1,12 @@
+# Local databases & secrets (never commit)
+*.sqlite
+*.db
+.env
+superbasefile.txt
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

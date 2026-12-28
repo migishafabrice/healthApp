@@ -1,0 +1,82 @@
+{
+  "canonical_features": [
+    "fasting_blood_glucose",
+    "hba1c",
+    "medication_adherence",
+    "dietary_behaviour",
+    "physical_activity",
+    "blood_pressure",
+    "bmi",
+    "reported_symptoms"
+  ],
+  "all_input_features": [
+    "fasting_blood_glucose",
+    "hba1c",
+    "medication_adherence",
+    "dietary_behaviour",
+    "physical_activity",
+    "blood_pressure",
+    "bmi",
+    "reported_symptoms"
+  ],
+  "target_classes": [
+    "High",
+    "Low",
+    "Moderate"
+  ],
+  "hyperparameters": {
+    "n_estimators": 150,
+    "max_depth": 10,
+    "min_samples_split": 4,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "feature_bounds": {
+    "fasting_blood_glucose": {
+      "min": 60.0,
+      "max": 300.0
+    },
+    "hba1c": {
+      "min": 4.0,
+      "max": 14.0
+    },
+    "medication_adherence": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "dietary_behaviour": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "physical_activity": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "blood_pressure": {
+      "min": 60.0,
+      "max": 200.0
+    },
+    "bmi": {
+      "min": 15.0,
+      "max": 50.0
+    },
+    "reported_symptoms": {
+      "min": 0.0,
+      "max": 10.0
+    }
+  },
+  "train_medians": {
+    "fasting_blood_glucose": 142.65,
+    "hba1c": 7.39,
+    "medication_adherence": 0.61,
+    "dietary_behaviour": 0.59,
+    "physical_activity": 0.54,
+    "blood_pressure": 128.9,
+    "bmi": 27.1,
+    "reported_symptoms": 2.6
+  },
+  "cv_f1_macro_mean": 0.919,
+  "cv_f1_macro_std": 0.0087,
+  "dataset_note": "Trained on clinically modeled synthetic cohort (advisory only)."
+}
