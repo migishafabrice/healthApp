@@ -1,9 +1,9 @@
 -- ==============================================================================
 -- DiaCare PostgreSQL Database Schema for Neon Cloud Database
 -- Target Schema: diacaredb
--- Total Tables: 9 (Profiles, Blood Pressure, Blood Sugar, Food Intake, 
+-- Total Tables: 11 (Profiles, Blood Pressure, Blood Sugar, Food Intake, 
 --               Physical Activity, Medication Prescriptions, Medication Intake, 
---               Body Measurements, Symptoms)
+--               Body Measurements, Symptoms, Auth Sessions, Password Reset Codes)
 -- ==============================================================================
 
 -- Suppress duplicate notice messages during execution
@@ -245,6 +245,32 @@ CREATE INDEX IF NOT EXISTS idx_symptoms_user_updated ON diacaredb.symptoms(user_
 CREATE INDEX IF NOT EXISTS idx_symptoms_user_local ON diacaredb.symptoms(user_id, local_id);
 CREATE INDEX IF NOT EXISTS idx_symptoms_user_date ON diacaredb.symptoms(user_id, recorded_date DESC) WHERE deleted_at IS NULL;
 
+-- ==============================================================================
+-- 10. LOGIN SESSIONS & PASSWORD RESET CODES
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS diacaredb.auth_sessions (
+    id VARCHAR(36) PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES diacaredb.profiles(id) ON DELETE CASCADE,
+    refresh_jti VARCHAR(36) NOT NULL,
+    previous_jti VARCHAR(36),
+    rotated_at TIMESTAMPTZ,
+    expires_at TIMESTAMPTZ NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_diacaredb_auth_sessions_user_id ON diacaredb.auth_sessions(user_id);
+
+CREATE TABLE IF NOT EXISTS diacaredb.password_reset_codes (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES diacaredb.profiles(id) ON DELETE CASCADE,
+    code_hash VARCHAR(64) NOT NULL,
+    attempts INT DEFAULT 0 NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_diacaredb_password_reset_codes_user_id ON diacaredb.password_reset_codes(user_id);
+
 -- Reset client min messages level
 RESET client_min_messages;
 
@@ -259,7 +285,7 @@ BEGIN
 END;
 $$ language 'plpgsql';
 
--- Attach update_updated_at_column trigger to all 9 tables in diacaredb
+-- Attach update_updated_at_column trigger to the 9 tables that have updated_at
 DO $$
 DECLARE
     t text;
@@ -282,7 +308,7 @@ END;
 $$;
 
 -- ==============================================================================
--- VERIFICATION QUERY: Confirm all 9 tables exist in diacaredb schema
+-- VERIFICATION QUERY: Confirm all 11 tables exist in diacaredb schema
 -- ==============================================================================
 SELECT table_schema, table_name 
 FROM information_schema.tables 
